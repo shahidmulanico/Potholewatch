@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    color: #36344d;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    color: #14122b;
+  }
+}
+
+/* Signature Hero Gradient with Translucent Diagonal Glass Streaks */
+.pw-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #9b8cf5 0%,
+    #c3bafa 38%,
+    #e6e2fc 74%,
+    #ffffff 100%
+  );
+}
+
+.pw-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 12%,
+      rgba(255, 255, 255, 0.22) 12%,
+      rgba(255, 255, 255, 0.22) 21%,
+      transparent 21%,
+      transparent 34%,
+      rgba(122, 168, 255, 0.20) 34%,
+      rgba(122, 168, 255, 0.20) 45%,
+      transparent 45%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.19) 60%,
+      rgba(255, 255, 255, 0.19) 70%,
+      transparent 70%,
+      transparent 80%,
+      rgba(122, 168, 255, 0.20) 80%,
+      rgba(122, 168, 255, 0.20) 91%,
+      transparent 91%
+    );
+}
+
+.pw-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(255, 255, 255, 0.24) 0%,
+    transparent 70%
+  );
+}
+
+/* Soft thin-bordered cards */
+.pw-card {
+  border: 0.5px solid #e0dcf5;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.pw-card-purple {
+  border: 0.5px solid #e0dcf5;
+  border-radius: 12px;
+  background-color: #eeeafe;
+}
+
+.pw-card-blue {
+  border: 0.5px solid #e0dcf5;
+  border-radius: 12px;
+  background-color: #e4eeff;
+}
+
+/* Leaflet map fixes & clean popups */
+.leaflet-container {
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 0.5px solid #e0dcf5;
+  box-shadow: 0 8px 24px rgba(20, 18, 43, 0.1);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(103, 61, 230, 0.18) !important;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: #673de6 !important;
+  color: #ffffff !important;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+/* Hide scrollbars cleanly for state tab rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

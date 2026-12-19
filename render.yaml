@@ -1,0 +1,37 @@
+services:
+  # Free Backend Web Service (Node.js + Express + SQLite)
+  - type: web
+    name: potholewatch-india-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: ./data/potholewatch.sqlite
+      - key: CORS_ORIGIN
+        value: https://potholewatch-india.onrender.com
+
+  # Free Static Frontend Site (React + Vite)
+  - type: web
+    name: potholewatch-india
+    env: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://potholewatch-india-api.onrender.com
